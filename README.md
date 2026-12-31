@@ -2,7 +2,7 @@
 
 Depth-adaptive 3-gear prompting and blind self-dive skill for AI agents and LLM pipelines.
 
-- **Version**: `1.3.1`
+- **Version**: `1.3.2`
 - **Format**: Pure declarative [Agent Skills](https://agentskills.io) (`SKILL.md` + on-demand `templates/` + `kernels/registry.yaml`, zero hidden scripts or network calls)
 - **License**: `MITNC` (MIT + No Claude exclusion — see [LICENSE](LICENSE))
 
@@ -29,7 +29,7 @@ $ python examples/jungdive_pipeline.py --model deepseek-chat --lang en --tier fr
 [jungdive] {"gear": "D2", "mode": "DELIVER",
   "primary": "cross-border clinical trial strategy",
   "cross": "regulatory science and biostatistics",
-  "system_prompt": "You are an experienced board-certified physician and clinical trial strategy consultant ...
+  "system_prompt": "You are an experienced senior clinical physician and clinical trial strategy consultant ...
 Bayesian updating, tail risk, residual analysis, counterfactual causality, sparse inference, confirmation boundary, multi-region feasibility, site activation, regulatory harmonization, estimand framework"}
 ```
 

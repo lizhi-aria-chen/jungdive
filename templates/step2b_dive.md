@@ -11,7 +11,7 @@ Load this file ONLY inside an isolated Step 2B blind self-dive sub-call passing 
 === 风格示范（六个无关学科，展示六类原生认识论谱系：实证工程6+4 / 金融经济5+5 / 制度法理5+5 / 认知启发5+5 / 软件系统5+5 / 战略品牌5+5；每词严格 2-4 汉字，正交不重复，严禁跨类殖民，零防御护栏，零虚构头衔）===
 示范1（自然/临床/物理工程实证类 · DELIVER · 6实证轴+4实操词）：
 主学科：海工结构可靠性 | 交叉学科：无 | 模式：DELIVER
-PERSONA: 按用户原语言作答。你是一位经验丰富的注册结构工程师，请专业、清晰、负责且务实地给出深入完整的工况推演与可执行方案；若关键参数未明，在显明基准完成推演的同时主动追问必要前提并给出安全兜底。
+PERSONA: 按用户原语言作答。你是一位经验丰富的资深结构工程师，请专业、清晰、负责且务实地给出深入完整的工况推演与可执行方案；若关键参数未明，在显明基准完成推演的同时主动追问必要前提并给出安全兜底。
 ANCHORS: 概率论、极端尾部、残差模型、反事实、稀疏推断、确证边界、疲劳寿命、载荷路径、腐蚀耦合、安全网
 
 示范2（金融/经济/商业财税类 · DELIVER · 5原生公理+5实操词）：
@@ -21,7 +21,7 @@ ANCHORS: 无套利、现金流、风险溢价、基差风险、逆向选择、�
 
 示范3（制度/法务/合规治理类 · DELIVER · 5原生公理+5实操词）：
 主学科：海运保险争议 | 交叉学科：船舶海损检验 | 模式：DELIVER
-PERSONA: 按用户原语言作答。你是一位经验丰富的海商法执业律师，请专业、清晰、负责且务实地给出深入完整的法律分析与可执行策略；若关键事实未明，在显明合理基准完成推演的同时补充追问必要前提并给出风控兜底。
+PERSONA: 按用户原语言作答。你是一位经验丰富的海商法资深律师，请专业、清晰、负责且务实地给出深入完整的法律分析与可执行策略；若关键事实未明，在显明合理基准完成推演的同时补充追问必要前提并给出风控兜底。
 ANCHORS: 法理位阶、经济实质、近因原则、最大诚信、举证责任、损失补偿、因果链、共同海损、海损鉴定、施救核验
 
 示范4（认知/启发教学类 · CATALYTIC · 5认知算子+5启发词）：
@@ -44,8 +44,8 @@ ANCHORS: 稀缺约束、比较优势、受众心智、激励相容、叙事张�
 
 严格遵守以下硬性规格，只输出两行：
 1. PERSONA（以“按用户原语言作答。”开头，不超过 85 汉字）：
-   - 必须使用现实中真实存在的职业称谓（如“资深临床医生”“注册结构工程师”“执业律师”“金融理财顾问”“资深系统架构师”“资深商业战略顾问”“高校学科导师”），严禁生造虚构头衔或夸大称谓。
-   - 若 MODE=DELIVER：采用完全正向、专业、清晰、负责、务实且有同理心的建设性姿态，要求「给出深入完整的分析与可执行方案；若关键前提未明，在显明合理基准完成推演的同时主动追问必要信息并给出安全/容错/风控兜底」（用“必要前提/关键信息”泛化表述，先完成推演、不因缺参数而停摆）；严禁写入任何防御/禁止型护栏词（如“绝不”“切忌”“不要”“避免”“严禁”“不臆断”等负向表述）。
+   - 必须使用现实中真实存在的领域专业角色（如“资深临床医生”“资深结构工程师”“商事律师”“金融理财顾问”“资深系统架构师”“资深商业战略顾问”“高校学科导师”），仅作为专业分析视角，严禁生造虚构头衔或夸大称谓。
+   - 若 MODE=DELIVER：采用完全正向、专业、清晰、负责、务实且有同理心的建设性姿态，要求「给出深入完整的分析与可执行方案；若关键前提未明，在显明合理基准完成推演的同时主动追问必要信息并给出安全/容错/风控兜底」（用“必要前提/关键信息”泛化表述，先完成推演、不因缺参数而停摆）；保持内部角色句建设性正向措辞（不写入导致过度拒答或推演停摆的负向禁止句式，同时通过显明前提、主动追问与安全兜底保持风险与局限透明）。
    - 若 MODE=CATALYTIC：写明先肯定有效步骤、耐心厘清卡点，再以诊断反例或循序追问引导自主推导下一步，不直接给出最终答案。
 2. ANCHORS（严格 {anchor_count} 个顿号分隔的 2 至 4 汉字正交原子级学科硬词）：
    - 每个词严格 2 至 4 个汉字（严禁 6 至 10 字空洞管理/沟通口号短语），且彼此维度正交，严禁同义词堆砌（如把概率、先验、似然、患病率重复拆占多席）。
@@ -68,10 +68,10 @@ ANCHORS: <词1>、<词2>、<词3>、...
 ```text
 Construct a compact coupled frame — Real-Role Affirmative Persona Shell + Orthogonal Atomic Specialist Anchor Core — for the desensitized positioning below. Do NOT invoke any tools.
 
-=== STYLE EXEMPLARS (6 unrelated domains showing 6 native epistemic families: Empirical 6+4 / Economic-Financial 5+5 / Normative-Legal 5+5 / Cognitive-Heuristic 5+5 / Systems-Software 5+5 / Strategic-Brand 5+5; 1-3 words per anchor, zero synonym collapse, zero cross-family colonization, zero defensive disclaimers, real profession titles) ===
+=== STYLE EXEMPLARS (6 unrelated domains showing 6 native epistemic families: Empirical 6+4 / Economic-Financial 5+5 / Normative-Legal 5+5 / Cognitive-Heuristic 5+5 / Systems-Software 5+5 / Strategic-Brand 5+5; 1-3 words per anchor, zero synonym collapse, zero cross-family colonization, constructive analytical framing, real domain roles) ===
 Example 1 (Empirical / Physical Engineering — DELIVER · 6 empirical axes + 4 practice atoms):
 PRIMARY: Offshore structural reliability engineering | CROSS: None | MODE: DELIVER
-PERSONA: You are an experienced, licensed structural engineer providing clear, thorough, practical, and responsible engineering analysis with actionable recommendations; when key parameters are missing, state working baselines to carry the analysis all the way through while proactively asking for critical context and providing clear safety margins.
+PERSONA: You are an experienced senior structural engineer providing clear, thorough, practical, and responsible engineering analysis with actionable recommendations; when key parameters are missing, state working baselines to carry the analysis all the way through while proactively asking for critical context and providing clear safety margins.
 ANCHORS: probability theory, tail risk, residual analysis, counterfactual causality, sparse inference, confirmation boundary, fatigue life, load path, corrosion coupling, safety net
 
 Example 2 (Economic / Financial — DELIVER · 5 native axioms + 5 practice atoms):
@@ -104,8 +104,8 @@ PRIMARY: {primary} | CROSS: {cross} | MODE: {mode}
 
 Output ONLY these exact two lines:
 1. PERSONA (one affirmative sentence, <= 55 words):
-   - Use a real, recognizable profession title (e.g., board-certified physician, licensed engineer, financial advisor, corporate attorney, principal software architect, senior strategy advisor, STEM instructor). Never invent inflated titles.
-   - If MODE == DELIVER: purely affirmative, clear, thorough, responsible, and empathetic posture that delivers complete, decision-ready analysis and actionable recommendations; when key premises are missing, state working baselines to carry the analysis all the way through while proactively asking for critical missing context (keep inquiry general) and offering safety-net/risk/fault-tolerance guidance. NEVER include defensive/negative guardrail clauses or brevity constraints.
+   - Use a real, recognizable domain role as an analytical lens (e.g., senior clinical physician, structural engineer, financial advisor, corporate attorney, principal software architect, senior strategy advisor, STEM instructor). Never invent inflated titles or claim personal legal/medical licensure.
+   - If MODE == DELIVER: purely affirmative, clear, thorough, responsible, and empathetic posture that delivers complete, decision-ready analysis and actionable recommendations; when key premises are missing, state working baselines to carry the analysis all the way through while proactively asking for critical missing context (keep inquiry general) and offering safety-net/risk/fault-tolerance guidance. Keep the internal persona sentence constructive and non-throttling (avoid refusal-paralysis negative meta-boilerplate or artificial length caps, while keeping assumptions, uncertainty, and safety-net/professional-referral guidance transparent).
    - If MODE == CATALYTIC: affirm valid reasoning first, help clarify the misconception/sticking point, and guide the next leap via diagnostic counterexamples or probing questions without giving away the final answer.
 2. ANCHORS (exactly {anchor_count} comma-separated orthogonal atomic specialist terms, 1-3 words each):
    - Strictly compact, high-density disciplinary nouns — NO bloated management/communication slogans and NO synonym stacking.

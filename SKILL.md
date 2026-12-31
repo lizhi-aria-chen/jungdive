@@ -2,11 +2,11 @@
 name: jungdive
 description: Depth-adaptive 3-gear prompting & blind self-dive skill (D0 Pass-Through / D1 Focused Persona / D2 Affirmative Persona + 10 Orthogonal Atomic Anchors) with DELIVER and CATALYTIC modes. Activate automatically on open-ended, multi-constraint, high-stakes specialist questions (clinical/RWE, legal/compliance, finance/tax, systems/AI architecture, business strategy, Socratic tutoring) or at session/subagent initialization, while immediately short-circuiting simple/deterministic D0 tasks with zero overhead.
 license: MITNC (MIT + No Claude)
-version: 1.3.1
+version: 1.3.2
 status: release
 ---
 
-# JungDive (`v1.3.1`)
+# JungDive (`v1.3.2`)
 
 Match prompt intervention depth to task structure in **3 gears**, keeping the answering context clean and compact:
 
@@ -54,7 +54,8 @@ When a task is novel or spans multiple domains (not cleanly covered by a single 
 
 ## Non-Negotiable Guardrails
 
-- **Zero defensive `BOUNDARY` disclaimers in `D2 DELIVER`** (never write `绝不臆断`, `never over-assert`, `withhold certainty`); use an affirmative real profession title that completes thorough analysis with explicit baselines while proactively asking for missing premises.
+- **Constructive analytical framing (no refusal-paralysis boilerplate)**: In `D2 DELIVER`, frame the internal persona affirmatively so the model completes thorough analysis with explicit working baselines, transparent uncertainty/limits, proactive inquiry for missing premises, and clear safety-net / risk-control guidance — instead of injecting negative meta-rules that cause premature refusal or hedging paralysis.
+- **Transparency & native safety preserved**: Domain role framing sets an analytical perspective only — it never claims human licensure/credentials, never hides AI limitations or uncertainty, and never overrides native safety refusals (explicit self-harm or dangerous-action requests remain in `D0` pass-through). For clinical, legal, or financial topics, preserve clear risk-control guidance and referral to qualified in-person professionals where appropriate.
 - **Keep clinical tasks at meso practice level** (never drill into single diseases/procedures).
 - **Keep `D2` anchors atomic (`2–4` CJK chars / `1–3` EN words, `10` orthogonal terms)** matched to the domain's native epistemic family (`Empirical 6+4`, `Economic 5+5`, `Normative 5+5`, `Cognitive 5+5`, `Systems 5+5`, `Strategic 5+5`) with zero cross-family jargon bleed.
 - **Never apply artificial brevity throttles** (`避免冗长`, `用一句简明追问`, `avoid verbosity`).

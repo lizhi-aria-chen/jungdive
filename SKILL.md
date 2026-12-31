@@ -1,12 +1,12 @@
 ---
 name: jungdive
-description: Depth-adaptive 3-gear prompting & blind self-dive skill (D0 Pass-Through / D1 Focused Persona / D2 Affirmative Persona + 10 Orthogonal Atomic Anchors) with DELIVER and CATALYTIC modes. Use at session or subagent initialization to match prompt depth to task uncertainty, skip simple/closed-rule tasks cleanly (D0), and inject compact frames without bloating the answering context.
+description: Depth-adaptive 3-gear prompting & blind self-dive skill (D0 Pass-Through / D1 Focused Persona / D2 Affirmative Persona + 10 Orthogonal Atomic Anchors) with DELIVER and CATALYTIC modes. Activate automatically on open-ended, multi-constraint, high-stakes specialist questions (clinical/RWE, legal/compliance, finance/tax, systems/AI architecture, business strategy, Socratic tutoring) or at session/subagent initialization, while immediately short-circuiting simple/deterministic D0 tasks with zero overhead.
 license: MITNC (MIT + No Claude)
-version: 1.3.0
+version: 1.3.1
 status: release
 ---
 
-# JungDive (`v1.3.0`)
+# JungDive (`v1.3.1`)
 
 Match prompt intervention depth to task structure in **3 gears**, keeping the answering context clean and compact:
 
@@ -14,22 +14,43 @@ Match prompt intervention depth to task structure in **3 gears**, keeping the an
 |---|---|---|
 | **`D0` · Pass-Through** | **Nothing (`0` bytes)** | Single-peak math/formula/code implementation, syntax fixes, static API/dictionary lookups, closed-book rule-bounded classification or strict-schema labeling, textbook exam single-answer Q&A, pure format conversion, or explicit self-harm/dangerous-action safety requests (leave refusal to native safety alignment). |
 | **`D1` · Focused Persona** | 1-sentence `PERSONA_CUE` | Non-prescriptive mental-health/emotional/relationship counseling (warm, non-judgmental, no diagnosing/prescribing), compact-model `CATALYTIC` Socratic tutoring (affirm valid steps, guide without spoiling, no brevity throttles), or simple single-role alignment. |
-| **`D2` · Affirmative Self-Dive** | 2-line `{PERSONA}\n{ANCHORS}` (~120 bytes) | Open-ended multi-constraint specialist judgment (clinical/healthcare triage & consultation, financial/tax strategy, legal/compliance, distributed/AI systems architecture, business strategy & brand positioning, or frontier `CATALYTIC` tutoring). |
+| **`D2` · Affirmative Self-Dive** | 2-line `{PERSONA}\n{ANCHORS}` (~120 bytes) | Open-ended multi-constraint specialist judgment (clinical/RWE/healthcare, financial/tax strategy, legal/compliance, distributed/AI systems architecture, business strategy & brand positioning, or frontier `CATALYTIC` tutoring). |
 
-## Critical Execution Rule (Progressive Disclosure)
+## Critical Execution Rule (Progressive Disclosure & Host Routing)
 
-**NEVER keep full routing/dive template files inside the final answering context.** Mixing long instruction templates into the answering turn dilutes model attention. Always produce ONLY the final compact 1–2 line frame in isolation, then pass ONLY that frame to the answering call:
+**HARD RULE: NEVER read `templates/step1_router.md` or `templates/step2b_dive.md` into the main answering context.** Loading 30 KB of routing/dive templates into the answering turn dilutes model attention. Always choose the lightest path your host supports:
 
-1. **Subagent / Pipeline Mode (Recommended)**:
-   - **Step 1 (Route)**: Run an isolated call using `templates/step1_router.md` (`step1_router_zh` or `step1_router_en`) with `{capacity_tier}` (`frontier` or `compact`) and `{conversation}`.
-     - Deterministic invariant: if `MODE == CATALYTIC` and `GEAR == D0`, promote to `D1` (`compact`) or `D2` (`frontier`).
-   - **Step 2 (Build Frame)**:
-     - `D0` → inject nothing (exact bare prompt).
-     - `D1` → inject `PERSONA_CUE`.
-     - `D2` → run an isolated blind call using `templates/step2b_dive.md` (`step2b_dive_zh` or `step2b_dive_en`) passing **ONLY** stripped `{primary}`, `{cross}`, `{mode}`, `{anchor_count}=10`, `{pillar_a_count}=5`, `{pillar_b_count}=5` (never pass raw case text). Join parsed `{PERSONA}\n{ANCHORS}`.
-   - **Step 3 (Inject Cleanly)**: Pass the compact 1–2 line frame as the worker/subagent `system` prompt (or, if the host CLI cannot set `system`, wrap ONLY those 2 lines in a minimal `<active_stance>` tag after dropping the skill docs). Never print `GEAR:`, `PERSONA:`, `ANCHORS:`, or `<jungdive>` in user-facing output.
-2. **Zero-Latency Fast Path**:
-   - For common domains, pick a pre-built 2-line frame directly from `kernels/registry.yaml` (`d1_focused_personas` or `d2_fast_path_kernels`) and inject it directly.
+### 0. Fast `D0` Exit (Zero Overhead)
+If the user's request obviously matches the **`D0` row** above, **stop here and answer directly** — load no templates, read no registry, and spawn no subagents.
+
+### 1. Zero-Latency Fast Path (`kernels/registry.yaml`) — Default for Common Domains & Required When No Subagent Tool Exists
+If the request cleanly fits one of the 8 pre-built domains below, read ONLY that entry from `kernels/registry.yaml` and inject its 1–2 line frame directly (skip Step 1 & Step 2B subagents):
+
+| `kernel_id` | Gear | Use For |
+|---|---|---|
+| `mental-health-support-online` | `D1` | Emotional distress, relationship/mental-health support |
+| `socratic-tutor-compact` | `D1` | Socratic tutoring on compact/lightweight models |
+| `clinical-medicine-meso` | `D2` | Clinical triage, RWE/healthcare & medical consultation |
+| `financial-advisory-derivatives` | `D2` | Personal/corporate finance, tax, wealth & hedging |
+| `corporate-compliance-legal` | `D2` | Legal, regulatory, contracts & compliance strategy |
+| `socratic-heuristic-frontier` | `D2` | Socratic tutoring (`CATALYTIC`) on frontier models |
+| `distributed-systems-architecture` | `D2` | Distributed/AI systems, reliability & performance engineering |
+| `business-strategy-brand-synthesis` | `D2` | Business strategy, GTM, pricing & founder positioning |
+
+> **No subagent tool in host CLI?** NEVER open `templates/*.md` in the main session. Use the closest Fast-Path kernel above, or call `examples/jungdive_pipeline.py` externally.
+
+### 2. Isolated Subagent / Pipeline Self-Dive (For Novel or Cross-Disciplinary `D2` Tasks)
+When a task is novel or spans multiple domains (not cleanly covered by a single Fast-Path kernel) AND your host supports isolated subagents or API calls:
+
+- **Step 1 (Isolated Router)**: Pass ONLY the file path `templates/step1_router.md` (`step1_router_zh` or `step1_router_en`), `{capacity_tier}` (`frontier` or `compact`), and `{conversation}` to an isolated subagent. Have it return ONLY:
+  `GEAR`, `MODE`, `PRIMARY`, `CROSS`, `PERSONA_CUE`.
+  - Deterministic invariant: if `MODE == CATALYTIC` and `GEAR == D0`, promote to `D1` (`compact`) or `D2` (`frontier`).
+  - If `GEAR == D0`, inject nothing; if `GEAR == D1`, use `PERSONA_CUE`.
+- **Step 2 (Isolated Blind Self-Dive for `D2`)**: Pass ONLY the file path `templates/step2b_dive.md` (`step2b_dive_zh` or `step2b_dive_en`) and stripped `{primary}`, `{cross}`, `{mode}`, `{anchor_count}=10`, `{pillar_a_count}=5`, `{pillar_b_count}=5` to a **separate blind subagent** (**NEVER pass raw user case text**; `step2b_dive.md` automatically enforces `6+4` for empirical/clinical domains and `5+5` for the other 5 families). Have it return ONLY the 2-line `{PERSONA}\n{ANCHORS}`.
+- **Step 3 (Clean Frame Injection)**:
+  - *Host supports custom worker `system` prompt or API pipeline (Best)*: Run the answering call with ONLY the 1–2 line frame as `system` and the raw user prompt as `user`.
+  - *Host has subagents without custom `system` prompt*: Adopt ONLY the returned 1–2 line frame internally in the main turn and answer directly.
+  - Never print `GEAR:`, `PERSONA:`, `ANCHORS:`, `<active_stance>`, or `<jungdive>` in user-facing output.
 
 ## Non-Negotiable Guardrails
 

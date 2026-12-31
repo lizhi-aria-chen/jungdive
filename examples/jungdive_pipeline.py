@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency runnable reference pipeline for JungDive v1.3.0.
+"""Zero-dependency runnable reference pipeline for JungDive v1.3.1.
 
 Works with any OpenAI-compatible Chat Completions endpoint (OpenAI, DeepSeek, Qwen,
 OpenRouter, Ollama, vLLM, PPIO, etc.) using ONLY the Python standard library.
@@ -235,7 +235,7 @@ def run_jungdive(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="JungDive v1.3.0 runnable reference pipeline")
+    parser = argparse.ArgumentParser(description="JungDive v1.3.1 runnable reference pipeline")
     parser.add_argument("--query", type=str, required=True, help="User prompt to answer")
     parser.add_argument("--model", type=str, default=os.environ.get("JUNGDIVE_MODEL", os.environ.get("OPENAI_MODEL", "gpt-4o")))
     parser.add_argument("--base-url", type=str, default=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))

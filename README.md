@@ -2,7 +2,7 @@
 
 Depth-adaptive 3-gear prompting and blind self-dive skill for AI agents and LLM pipelines.
 
-- **Version**: `1.3.0`
+- **Version**: `1.3.1`
 - **Format**: Pure declarative [Agent Skills](https://agentskills.io) (`SKILL.md` + on-demand `templates/` + `kernels/registry.yaml`, zero hidden scripts or network calls)
 - **License**: `MITNC` (MIT + No Claude exclusion — see [LICENSE](LICENSE))
 
@@ -130,7 +130,7 @@ Available fast-path IDs in `kernels/registry.yaml`:
 
 ```text
 jungdive/
-├── SKILL.md                      # Lean skill entry point (~4.5 KB, progressive disclosure)
+├── SKILL.md                      # Lean skill entry point (~6 KB, progressive disclosure)
 ├── templates/
 │   ├── step1_router.md           # Step 1 3-gear router templates (ZH / EN)
 │   └── step2b_dive.md            # Step 2B desensitized blind self-dive templates (ZH / EN)
